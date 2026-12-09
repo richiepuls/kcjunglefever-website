@@ -383,83 +383,10 @@
     @media (max-width: 380px) {
       .chars-grid { grid-template-columns: 1fr; }
     }
-    /* ─── INTRO OVERLAY ──────────────────────────────── */
-    #intro-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      transition: opacity 0.9s ease, visibility 0.9s ease;
-    }
-    #intro-overlay.dismissed {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    #intro-card {
-      position: relative;
-      width: 100%;
-      max-width: 780px;
-      border: 0.5px solid var(--green-mid);
-      background: #000;
-      box-shadow: 0 0 80px rgba(0,0,0,0.9), 0 0 40px rgba(45,107,45,0.2);
-    }
-    #introVideo {
-      display: block;
-      width: 100%;
-      max-height: 80svh;
-      object-fit: contain;
-      background: #000;
-    }
-    #intro-skip {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
-      background: rgba(6,14,6,0.75);
-      border: 0.5px solid var(--green-mid);
-      color: var(--text-dim);
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    #intro-skip:hover { color: var(--cream); border-color: var(--gold); }
-
-    #intro-begin {
-      position: absolute;
-      background: rgba(6,14,6,0.75);
-      border: 0.5px solid var(--gold);
-      color: var(--gold);
-      font-family: 'DM Sans', sans-serif;
-      font-family: 0.72rem;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      padding: 0.45rem 1rem;
-      cursor: pointer;
-      display: none;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    #intro-begin:hover {color: var(--color-light); border-color: var(--gold-light); }
   </style>
 </head>
 <body>
-  <!-- INTRO OVERLAY -->
-<div id="intro-overlay">
-  <div id="intro-card">
-    <video id="introVideo" playsinline>
-      <source src="KCJUNGLEINTROoutput.mp4" type="video/mp4">
-    </video>
-    <button id="intro-begin">tap to begin</button>
-    <button id="intro-skip">skip intro</button>
-  </div>
-</div>
+
 <!-- ── AMBIENT LEAF PARTICLES ── -->
 <div id="leaf-layer"></div>
 
@@ -470,8 +397,14 @@
      HERO
 ════════════════════════════════════════════ -->
 <div class="hero">
+  <!--
+    VIDEO SETUP:
+    1. Place your video file (e.g. intro.mp4) in the same folder as this index.html
+    2. Uncomment the <source> line below
+    The video will autoplay muted and loop automatically.
+  -->
   <video class="hero-video" autoplay muted loop playsinline poster="">
-    <source src="KCJUNGLEINTROoutput.mp4" type="video/mp4">
+    <!-- <source src="intro.mp4" type="video/mp4"> -->
   </video>
   <div class="hero-overlay"></div>
 
@@ -493,7 +426,7 @@
     <!--
       PARTIFUL LINK: Replace "PARTIFUL_URL_HERE" with the actual Partiful event URL.
     -->
-    <a href="PARTIFUL_URL_HERE" class="btn-rsvp" target="_blank" rel="noopener">RSVP on Partiful</a>
+    <a href="https://partiful.com/e/OVMWSoozu8tkkXHSZQD4?c=csPWNaoa" class="btn-rsvp" target="_blank" rel="noopener">RSVP on Partiful</a>
   </div>
 </div>
 
@@ -610,7 +543,7 @@
     <div class="faq-item">
       <div class="faq-q">Where do I park?</div>
       <!-- TODO: Update with actual parking info once venue is confirmed -->
-      <div class="faq-a">Parking info coming once the venue is locked in. Check back closer to the date or look it up on the Partiful event.</div>
+      <div class="faq-a">Location info available on Partiful.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What should I bring?</div>
@@ -681,7 +614,7 @@
 // COUNTDOWN TIMER
 // ════════════════════════════════════════════
 // TODO: Replace with the actual party date/time (ISO format, local time)
-const PARTY_DATE = new Date('2027-01-16T20:00:00');
+const PARTY_DATE = new Date('2025-12-31T20:00:00');
 
 function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -770,35 +703,7 @@ function buildAmbience() {
   canopyGain.connect(masterGain);
   canopyNode.start();
 }
-  // INTRO OVERLAY
-(function() {
-  const overlay  = document.getElementById('intro-overlay');
-  const introVid = document.getElementById('introVideo');
-  const skipBtn  = document.getElementById('intro-skip');
-  const beginBtn = document.getElementById('intro-begin');
-  const heroBg   = document.getElementById('heroVideo');
 
-  function dismiss() {
-    overlay.classList.add('dismissed');
-    introVid.pause();
-    introVid.src = '';
-  }
-
-  introVid.play().catch(() => {
-    // Autoplay blocked — show the tap to begin button
-    beginBtn.style.display = 'block';
-  });
-
-  beginBtn.addEventListener('click', () => {
-    introVid.play();
-    beginBtn.style.display = 'none';
-  });
-
-  introVid.addEventListener('ended', dismiss);
-  skipBtn.addEventListener('click', dismiss);
-
-  if (heroBg) heroBg.play().catch(() => {});
-})();
 const soundBtn = document.getElementById('sound-btn');
 soundBtn.addEventListener('click', () => {
   if (!soundOn) {
